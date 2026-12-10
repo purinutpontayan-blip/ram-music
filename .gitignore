@@ -1,0 +1,4 @@
+.vercel
+.firebase
+node_modules
+__pycache__
