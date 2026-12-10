@@ -1,5 +1,4 @@
 import json, os
-from http.server import BaseHTTPRequestHandler
 from ytmusicapi import YTMusic
 
 ytm = YTMusic()  # ไม่ต้องล็อกอิน
@@ -33,11 +32,10 @@ def cors(h):
     if ALLOWED_ORIGIN != "*":
         h.send_header("Vary", "Origin")
 
-class BaseHandler(BaseHTTPRequestHandler):
-    def do_OPTIONS(self):  # preflight
-        self.send_response(204)
-        cors(self)
-        self.end_headers()
+def preflight(h):
+    h.send_response(204)
+    cors(h)
+    h.end_headers()
 
 def send(h, data, code=200, cache=300):
     body = json.dumps(data, ensure_ascii=False).encode()

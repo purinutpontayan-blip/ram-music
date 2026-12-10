@@ -1,1 +1,21 @@
-{ "functions": { "api/*.py": { "maxDuration": 15 } } }
+{
+  "builds": [
+    { "src": "home.py", "use": "@vercel/python" },
+    { "src": "search.py", "use": "@vercel/python" },
+    { "src": "song.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "headers": {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      },
+      "continue": true
+    },
+    { "src": "/api/home", "dest": "home.py" },
+    { "src": "/api/search", "dest": "search.py" },
+    { "src": "/api/song", "dest": "song.py" }
+  ]
+}

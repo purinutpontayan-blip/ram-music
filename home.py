@@ -1,8 +1,12 @@
-from _lib import ytm, norm, send, BaseHandler
+from http.server import BaseHTTPRequestHandler
+from _lib import preflight, ytm, norm, send
 
 FALLBACK = [("เพลงไทยฮิต", "เพลงไทย ฮิต"), ("เพลงสากลมาแรง", "top hits 2026"), ("ลูกทุ่งยอดนิยม", "ลูกทุ่ง ฮิต"), ("K-POP", "kpop hits")]
 
-class handler(BaseHandler):
+class handler(BaseHTTPRequestHandler):
+    def do_OPTIONS(self):
+        preflight(self)
+
     def do_GET(self):
         sections = []
         try:
